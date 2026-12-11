@@ -5,24 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmileBridge India — Accredited Dental Implants &amp; Smile Makeovers in Mumbai</title>
   <meta name="description" content="Connect with vetted South Mumbai dental specialists featuring in-house CAD/CAM labs. Save 60–70% on Dental Implants & Zirconia Veneers with free pre-travel treatment plans." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230b1f3a'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14c-8 0-13 6-13 13 0 6 3 11 4 19 .7 4 2.5 7 5 7s3.5-4 4-8c.5 4 1.5 8 4 8s4.3-3 5-7c1-8 4-13 4-19 0-7-5-13-13-13z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0b1f3a;
-      --navy-soft: #16325b;
+      --navy-2: #122c52;
       --teal: #0d9488;
       --teal-dark: #0f766e;
-      --teal-light: #f0fdfa;
+      --teal-soft: #f0fdfa;
+      --emerald: #059669;
       --slate-900: #0f172a;
+      --slate-700: #334155;
       --slate-600: #475569;
       --slate-500: #64748b;
       --slate-200: #e2e8f0;
       --bg: #f8fafc;
       --white: #ffffff;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(11, 31, 58, 0.06);
+      --radius: 18px;
+      --shadow-sm: 0 4px 16px rgba(11, 31, 58, 0.05);
+      --shadow-md: 0 14px 36px rgba(11, 31, 58, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,18 +37,42 @@
       color: var(--slate-900);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: var(--navy);
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.01em;
+    }
+    .top-bar span { color: #5eead4; }
 
     /* Navbar */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--slate-200);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
     }
     .nav-inner {
       display: flex;
@@ -60,7 +88,7 @@
       color: var(--navy);
       font-weight: 800;
       font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .brand-icon {
       width: 36px;
@@ -70,6 +98,7 @@
       display: grid;
       place-items: center;
       color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
     .nav-links {
       display: flex;
@@ -79,7 +108,7 @@
     .nav-links a {
       text-decoration: none;
       color: var(--slate-600);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       transition: color 0.2s;
     }
@@ -89,19 +118,24 @@
       color: #fff !important;
       padding: 10px 18px;
       border-radius: 10px;
-      font-size: 0.9rem !important;
+      font-size: 0.88rem !important;
+      transition: background 0.2s, transform 0.15s;
     }
-    .nav-cta:hover { background: var(--teal); }
+    .nav-cta:hover { background: var(--teal); transform: translateY(-1px); }
 
     /* Hero */
     .hero {
-      padding: 64px 0 56px;
-      background: radial-gradient(circle at top right, #ccfbf1 0%, #f8fafc 45%);
+      padding: 68px 0 60px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.14), transparent 38%),
+        radial-gradient(circle at 12% 90%, rgba(11, 31, 58, 0.06), transparent 40%),
+        #f8fafc;
+      position: relative;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 40px;
       align-items: center;
     }
     .pill {
@@ -111,32 +145,37 @@
       background: var(--white);
       border: 1px solid #99f6e4;
       color: var(--teal-dark);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
+      box-shadow: 0 2px 10px rgba(13, 148, 136, 0.08);
     }
-    .dot {
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.2);
     }
     h1 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.05rem, 4.1vw, 3rem);
+      line-height: 1.13;
+      letter-spacing: -0.035em;
       color: var(--navy);
       margin-bottom: 18px;
     }
-    h1 span { color: var(--teal); }
+    h1 span {
+      background: linear-gradient(120deg, var(--teal), #0284c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .hero-sub {
       color: var(--slate-600);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 28px;
-      max-width: 560px;
+      max-width: 550px;
     }
     .hero-actions {
       display: flex;
@@ -150,7 +189,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--teal);
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
       color: #fff;
       text-decoration: none;
       font-weight: 700;
@@ -158,11 +197,12 @@
       border-radius: 12px;
       border: none;
       cursor: pointer;
-      font-size: 0.98rem;
-      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+      font-family: inherit;
+      font-size: 0.96rem;
+      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
     }
-    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -173,18 +213,18 @@
       font-weight: 700;
       padding: 14px 22px;
       border-radius: 12px;
-      border: 1px solid var(--slate-200);
-      font-size: 0.95rem;
-      transition: border-color 0.2s;
+      border: 1.5px solid var(--slate-200);
+      font-size: 0.94rem;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .btn-secondary:hover { border-color: var(--navy); }
+    .btn-secondary:hover { border-color: var(--navy); background: #f1f5f9; }
 
     .hero-checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.86rem;
-      color: var(--slate-600);
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--slate-700);
       font-weight: 600;
     }
     .hero-checks span {
@@ -192,50 +232,67 @@
       align-items: center;
       gap: 6px;
     }
+    .check-ic { color: var(--teal); font-weight: 800; }
 
-    /* Hero Trust Summary Card */
+    /* Hero Trust Card */
     .hero-card {
-      background: var(--navy);
+      background: linear-gradient(160deg, var(--navy) 0%, #0e294b 100%);
       color: #fff;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 20px 40px rgba(11, 31, 58, 0.16);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 24px 48px rgba(11, 31, 58, 0.2);
       position: relative;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .hero-card::after {
       content: "";
       position: absolute;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(13, 148, 136, 0.35), transparent 70%);
-      top: -40px;
-      right: -40px;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.35), transparent 70%);
+      top: -60px;
+      right: -60px;
+      pointer-events: none;
+    }
+    .hc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
     .hc-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #5eead4;
+      font-weight: 800;
+    }
+    .hc-badge {
+      background: rgba(94, 234, 212, 0.14);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      color: #99f6e4;
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
     .hc-title {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       line-height: 1.35;
     }
     .hc-list {
       list-style: none;
       display: grid;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     .hc-list li {
       display: flex;
       gap: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #e2e8f0;
       align-items: flex-start;
     }
@@ -243,31 +300,32 @@
       flex-shrink: 0;
       width: 22px;
       height: 22px;
-      border-radius: 6px;
+      border-radius: 7px;
       background: rgba(94, 234, 212, 0.18);
       color: #5eead4;
       display: grid;
       place-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       margin-top: 2px;
     }
     .hc-foot {
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 0.78rem;
       color: #cbd5e1;
     }
-    .hc-foot strong { color: #fff; display: block; font-size: 0.95rem; }
+    .hc-foot strong { color: #fff; display: block; font-size: 0.96rem; }
 
-    /* Trust Bar */
+    /* Trust Strip */
     .trust-strip {
       background: var(--white);
       border-top: 1px solid var(--slate-200);
       border-bottom: 1px solid var(--slate-200);
-      padding: 22px 0;
+      padding: 24px 0;
     }
     .trust-grid {
       display: grid;
@@ -277,7 +335,7 @@
     }
     .trust-item strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--navy);
       font-weight: 800;
     }
@@ -287,100 +345,151 @@
       font-weight: 500;
     }
 
-    /* Sections */
-    section.pad { padding: 68px 0; }
+    /* Section Base */
+    section.pad { padding: 72px 0; }
     .section-head {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 38px;
+      margin: 0 auto 40px;
     }
     .eyebrow {
       color: var(--teal);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       margin-bottom: 8px;
     }
     h2 {
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
       color: var(--navy);
       letter-spacing: -0.025em;
       margin-bottom: 12px;
     }
     .section-head p { color: var(--slate-600); font-size: 0.98rem; }
 
+    /* Interactive Savings Calculator */
+    .calc-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .calc-controls { display: grid; gap: 22px; }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .ctrl-val { color: var(--teal-dark); font-size: 0.95rem; }
+    .seg-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      width: 100%;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(11, 31, 58, 0.15);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      height: 6px;
+      cursor: pointer;
+    }
+    .calc-result {
+      background: linear-gradient(155deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(11, 31, 58, 0.12);
+      font-size: 0.92rem;
+    }
+    .res-row:last-of-type { border-bottom: none; }
+    .res-label { color: var(--slate-700); font-weight: 600; }
+    .res-num { font-weight: 800; color: var(--navy); }
+    .res-strike { color: var(--slate-500); text-decoration: line-through; font-weight: 700; }
+    .net-box {
+      margin-top: 16px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .net-box small { display: block; color: #99f6e4; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .net-amount { font-size: 1.55rem; font-weight: 800; color: #5eead4; }
+
     /* Pricing Table Card */
     .pricing-box {
       background: var(--white);
       border-radius: 20px;
       padding: 28px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       border: 1px solid var(--slate-200);
-    }
-    .currency-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .currency-tabs {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
-    }
-    .curr-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--slate-600);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .curr-btn.active {
-      background: var(--navy);
-      color: #fff;
+      margin-top: 28px;
     }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 600px; }
-    th, td { padding: 16px 14px; text-align: left; border-bottom: 1px solid var(--slate-200); }
+    th, td { padding: 15px 14px; text-align: left; border-bottom: 1px solid var(--slate-200); }
     th {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--slate-500);
       background: #f8fafc;
     }
-    td { font-size: 0.95rem; }
+    td { font-size: 0.94rem; }
     .proc-name { font-weight: 700; color: var(--navy); display: block; }
     .proc-sub { font-size: 0.8rem; color: var(--slate-500); }
     .home-price { color: var(--slate-500); text-decoration: line-through; }
-    .mumbai-price { color: var(--teal-dark); font-weight: 800; font-size: 1.02rem; }
+    .mumbai-price { color: var(--teal-dark); font-weight: 800; font-size: 1rem; }
     .save-pill {
       display: inline-block;
       background: #dcfce7;
       color: #166534;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
     }
     .pricing-note {
-      margin-top: 16px;
-      font-size: 0.82rem;
+      margin-top: 14px;
+      font-size: 0.8rem;
       color: var(--slate-500);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
     /* Feature Grid */
@@ -394,116 +503,144 @@
       border: 1px solid var(--slate-200);
       border-radius: var(--radius);
       padding: 26px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
+    .feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .feat-icon {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: var(--teal-light);
+      background: var(--teal-soft);
       color: var(--teal-dark);
       display: grid;
       place-items: center;
       margin-bottom: 16px;
     }
-    .feat-card h3 {
-      font-size: 1.08rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .feat-card p { font-size: 0.92rem; color: var(--slate-600); }
+    .feat-card h3 { font-size: 1.06rem; color: var(--navy); margin-bottom: 8px; }
+    .feat-card p { font-size: 0.91rem; color: var(--slate-600); }
 
-    /* Journey Steps */
-    .steps-grid {
+    /* 5-Day Mumbai Itinerary Timeline */
+    .itinerary-section {
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .timeline-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
     }
-    .step-card {
-      background: var(--white);
+    .day-card {
+      background: var(--bg);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius);
       padding: 22px;
       position: relative;
     }
-    .step-num {
+    .day-tag {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      color: var(--teal-dark);
-      background: var(--teal-light);
+      color: #fff;
+      background: var(--navy);
       padding: 4px 10px;
       border-radius: 8px;
       margin-bottom: 12px;
+      letter-spacing: 0.04em;
     }
-    .step-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
-    .step-card p { font-size: 0.88rem; color: var(--slate-600); }
+    .day-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+    .day-card p { font-size: 0.87rem; color: var(--slate-600); }
+
+    /* Travel Logistics Strip */
+    .travel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .travel-pill {
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .travel-pill strong { display: block; color: var(--navy); font-size: 0.93rem; margin-bottom: 2px; }
+    .travel-pill span { font-size: 0.83rem; color: var(--slate-600); }
 
     /* Quote Form Section */
     .quote-section {
-      background: var(--navy);
+      background: linear-gradient(160deg, var(--navy) 0%, #07172e 100%);
       color: #fff;
-      padding: 68px 0;
+      padding: 72px 0;
     }
     .quote-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 42px;
       align-items: start;
     }
     .quote-info h2 { color: #fff; text-align: left; }
-    .quote-info p { color: #cbd5e1; margin-bottom: 24px; }
-    .promise-list { list-style: none; display: grid; gap: 16px; }
-    .promise-list li {
-      display: flex;
-      gap: 12px;
-      font-size: 0.92rem;
-      color: #e2e8f0;
+    .quote-info p { color: #cbd5e1; margin-bottom: 24px; font-size: 0.96rem; }
+    .promise-list { list-style: none; display: grid; gap: 16px; margin-bottom: 26px; }
+    .promise-list li { display: flex; gap: 12px; font-size: 0.9rem; color: #e2e8f0; }
+
+    .next-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
     }
+    .next-box strong { color: #5eead4; display: block; margin-bottom: 6px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
     .form-card {
       background: var(--white);
       color: var(--slate-900);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 32px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
     }
-    .form-grid { display: grid; gap: 15px; }
+    .form-grid { display: grid; gap: 16px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 6px;
     }
-    input, select, textarea {
+    input[type="text"], select, textarea {
       width: 100%;
       padding: 12px 14px;
       border: 1.5px solid var(--slate-200);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--slate-900);
       background: #fff;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus, textarea:focus {
+    input[type="text"]:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
     }
     .privacy-note {
       font-size: 0.78rem;
       color: var(--slate-500);
       text-align: center;
-      margin-top: 6px;
     }
     #form-status {
       display: none;
       padding: 16px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      margin-top: 10px;
     }
     #form-status.success {
       display: block;
@@ -530,7 +667,9 @@
       border: 1px solid var(--slate-200);
       border-radius: 14px;
       overflow: hidden;
+      transition: border-color 0.2s;
     }
+    .faq-item.open { border-color: #99f6e4; }
     .faq-q {
       width: 100%;
       text-align: left;
@@ -538,60 +677,86 @@
       border: none;
       padding: 18px 22px;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--navy);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       cursor: pointer;
     }
     .faq-a {
       display: none;
       padding: 0 22px 18px;
       color: var(--slate-600);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
     .faq-item.open .faq-a { display: block; }
     .faq-item.open .faq-plus { transform: rotate(45deg); }
     .faq-plus {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: var(--teal);
       transition: transform 0.2s;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     /* Footer */
     footer {
-      background: #071528;
+      background: #061224;
       color: #94a3b8;
-      padding: 36px 0;
-      font-size: 0.85rem;
+      padding: 40px 0 56px;
+      font-size: 0.84rem;
     }
     .foot-inner {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 20px;
     }
-    .foot-brand { color: #fff; font-weight: 800; font-size: 1rem; }
+    .foot-brand { color: #fff; font-weight: 800; font-size: 1.05rem; }
+    .foot-legal { max-width: 520px; line-height: 1.55; }
+
+    /* Mobile Sticky CTA Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--slate-200);
+      padding: 12px 18px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+    }
 
     /* Responsive */
-    @media (max-width: 880px) {
-      .hero-grid, .quote-grid { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 900px) {
+      .hero-grid, .calc-card, .quote-grid { grid-template-columns: 1fr; }
+      .timeline-grid { grid-template-columns: repeat(2, 1fr); }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .travel-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.nav-cta) { display: none; }
     }
-    @media (max-width: 560px) {
-      .features-grid, .steps-grid, .form-row { grid-template-columns: 1fr; }
+    @media (max-width: 580px) {
+      .features-grid, .timeline-grid, .form-row { grid-template-columns: 1fr; }
       .hero { padding: 40px 0; }
-      .form-card { padding: 22px; }
+      .calc-card, .form-card { padding: 22px; }
+      .mobile-bar { display: block; }
+      footer { padding-bottom: 92px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Direct Patient Billing</span> • Free 24-Hr Written Quotes from Vetted South Mumbai Specialists • Zero Booking Fees
+  </div>
 
   <!-- Navigation -->
   <nav>
@@ -603,9 +768,9 @@
         SmileBridge India
       </a>
       <div class="nav-links">
-        <a href="#pricing">Cost Comparison</a>
+        <a href="#calculator">Savings Calculator</a>
         <a href="#standards">Clinical Standards</a>
-        <a href="#process">5-Day Process</a>
+        <a href="#itinerary">5-Day Trip</a>
         <a href="#faq">FAQs</a>
         <a href="#quote-form" class="nav-cta">Free Quote</a>
       </div>
@@ -617,45 +782,48 @@
     <div class="container hero-grid">
       <div>
         <div class="pill">
-          <span class="dot"></span>
+          <span class="pulse-dot"></span>
           3-Hour Direct Flights from Dubai, Abu Dhabi &amp; Muscat
         </div>
         <h1>World-Class Dental Implants &amp; Veneers in Mumbai — <span>Save 60–70%</span></h1>
         <p class="hero-sub">
-          Get treated at vetted South Mumbai specialist clinics equipped with <strong>in-house digital CAD/CAM laboratories</strong>. Receive a doctor-reviewed treatment plan and itemized estimate before you book a flight.
+          Get treated at vetted South Mumbai specialist clinics equipped with <strong>in-house digital CAD/CAM laboratories</strong>. Receive a doctor-reviewed treatment plan and itemized estimate before booking a single flight.
         </p>
         <div class="hero-actions">
           <a href="#quote-form" class="btn-primary">Get Free 24-Hr Doctor Quote →</a>
-          <a href="#pricing" class="btn-secondary">Compare Costs</a>
+          <a href="#calculator" class="btn-secondary">Calculate My Savings</a>
         </div>
         <div class="hero-checks">
-          <span>✓ ₹0 / AED 0 Coordination Fee</span>
-          <span>✓ Direct Clinic Billing</span>
-          <span>✓ 100% Online Pre-Assessment</span>
+          <span><span class="check-ic">✓</span> Zero Coordination Fee</span>
+          <span><span class="check-ic">✓</span> Pay Clinic Directly</span>
+          <span><span class="check-ic">✓</span> Text-Only Desk (No Spam Calls)</span>
         </div>
       </div>
 
       <div class="hero-card">
-        <div class="hc-label">International Patient Desk • Mumbai</div>
-        <div class="hc-title">Built for Overseas Patients on Tight Travel Schedules</div>
+        <div class="hc-top">
+          <div class="hc-label">Mumbai International Desk</div>
+          <div class="hc-badge">Vetted Partner Setup</div>
+        </div>
+        <div class="hc-title">Designed for Overseas Patients on Short Travel Windows</div>
         <ul class="hc-list">
           <li>
             <span class="hc-check">✓</span>
-            <span><strong>In-House Digital Lab:</strong> Custom Zirconia veneers &amp; prosthetics crafted onsite in 5–7 days without external lab delays.</span>
+            <span><strong>In-House Digital Lab:</strong> Custom Zirconia &amp; E.max restorations milled onsite so veneers finish in 5–7 days without external lab delays.</span>
           </li>
           <li>
             <span class="hc-check">✓</span>
-            <span><strong>Pre-Flight Video Consult:</strong> Meet your specialist on Google Meet and confirm exact pricing before traveling.</span>
+            <span><strong>Pre-Flight Video Consult:</strong> Verify the clinic on Google Maps and speak directly with your treating doctor on Google Meet before flying.</span>
           </li>
           <li>
             <span class="hc-check">✓</span>
-            <span><strong>Zero Hidden Markups:</strong> You pay the partner clinic directly at standard transparent tariffs.</span>
+            <span><strong>100% Direct Billing:</strong> Zero markups or brokerage fees added to your bill—you pay standard clinic tariffs directly in Mumbai.</span>
           </li>
         </ul>
         <div class="hc-foot">
-          <div><strong>5–7 Days</strong>Typical Veneer Stay</div>
-          <div><strong>24 Hours</strong>Written Estimate</div>
-          <div><strong>South Mumbai</strong>Vetted Clinics</div>
+          <div><strong>5–7 Days</strong>Veneer Stay</div>
+          <div><strong>24 Hours</strong>Doctor Plan</div>
+          <div><strong>South Mumbai</strong>In-House Lab</div>
         </div>
       </div>
     </div>
@@ -665,43 +833,92 @@
   <div class="trust-strip">
     <div class="container trust-grid">
       <div class="trust-item">
-        <strong>In-House Lab</strong>
-        <span>CAD/CAM Digital Precision</span>
+        <strong>In-House CAD/CAM</strong>
+        <span>Rapid Onsite Milling &amp; Shade Match</span>
       </div>
       <div class="trust-item">
         <strong>60–70% Savings</strong>
-        <span>Compared to UAE &amp; UK Clinics</span>
+        <span>Even After Flights &amp; 4-Star Hotel</span>
       </div>
       <div class="trust-item">
-        <strong>Direct Payment</strong>
-        <span>Pay Clinic Directly — Zero Extra Fee</span>
+        <strong>Direct Clinic Pay</strong>
+        <span>₹0 / AED 0 Paid to SmileBridge</span>
       </div>
       <div class="trust-item">
         <strong>Written Quotes</strong>
-        <span>No Cold Calls, Email / WhatsApp Desk</span>
+        <span>WhatsApp or Email — Zero Cold Calls</span>
       </div>
     </div>
   </div>
 
-  <!-- Cost Comparison Section -->
-  <section class="pad" id="pricing">
+  <!-- Interactive Savings Calculator & Table -->
+  <section class="pad" id="calculator">
     <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Transparent Pricing</div>
-        <h2>Compare Overseas Dental Costs vs. Mumbai</h2>
-        <p>Select your currency below to see typical savings across our accredited Mumbai partner clinics.</p>
+      <div class="section-head reveal">
+        <div class="eyebrow">Interactive Cost Estimator</div>
+        <h2>Calculate Your Real Savings (Flights &amp; Hotel Included)</h2>
+        <p>Select your currency and treatment quantity to compare overseas quotes against our accredited Mumbai partner clinic.</p>
       </div>
 
-      <div class="pricing-box">
-        <div class="currency-bar">
-          <strong style="color: var(--navy); font-size: 0.95rem;">Display Estimates In:</strong>
-          <div class="currency-tabs" role="tablist">
-            <button class="curr-btn active" onclick="setCurrency('AED', this)">AED (UAE)</button>
-            <button class="curr-btn" onclick="setCurrency('GBP', this)">GBP (UK)</button>
-            <button class="curr-btn" onclick="setCurrency('USD', this)">USD (Global)</button>
+      <div class="calc-card reveal">
+        <div class="calc-controls">
+          <div>
+            <div class="ctrl-label"><span>1. Select Your Currency</span></div>
+            <div class="seg-group">
+              <button class="seg-btn active" onclick="setCurrency('AED', this)">AED (UAE)</button>
+              <button class="seg-btn" onclick="setCurrency('GBP', this)">GBP (UK)</button>
+              <button class="seg-btn" onclick="setCurrency('USD', this)">USD (Global)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label"><span>2. Choose Procedure</span></div>
+            <div class="seg-group">
+              <button class="seg-btn active" onclick="setProc('veneers', this)">Zirconia Veneers</button>
+              <button class="seg-btn" onclick="setProc('implants', this)">Dental Implants</button>
+              <button class="seg-btn" onclick="setProc('crowns', this)">Zirconia Crowns</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label">
+              <span id="qty-title">3. Number of Veneers</span>
+              <span class="ctrl-val" id="qty-display">16 Teeth</span>
+            </div>
+            <input type="range" id="qtySlider" min="4" max="20" value="16" oninput="updateCalc()" />
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--slate-500);margin-top:4px;">
+              <span id="min-lbl">4</span>
+              <span id="max-lbl">20</span>
+            </div>
           </div>
         </div>
 
+        <div class="calc-result">
+          <div class="res-row">
+            <span class="res-label" id="home-lbl">Est. UAE Clinic Cost</span>
+            <span class="res-strike" id="res-home">AED 32,000</span>
+          </div>
+          <div class="res-row">
+            <span class="res-label">Est. Mumbai Partner Cost</span>
+            <span class="res-num" id="res-mum">AED 8,800</span>
+          </div>
+          <div class="res-row">
+            <span class="res-label">Est. Return Flight + 6-Night Hotel</span>
+            <span class="res-num" id="res-travel">AED 3,200</span>
+          </div>
+          <div class="net-box">
+            <div>
+              <small>Estimated Net Savings</small>
+              <span style="font-size:0.8rem;color:#cbd5e1;">After travel &amp; stay</span>
+            </div>
+            <div class="net-amount" id="res-net">AED 20,000</div>
+          </div>
+          <a href="#quote-form" class="btn-primary" style="width:100%;margin-top:16px;padding:13px 20px;">Lock Exact Written Quote →</a>
+        </div>
+      </div>
+
+      <!-- Full Comparison Table -->
+      <div class="pricing-box reveal">
         <div class="table-wrap">
           <table>
             <thead>
@@ -710,7 +927,7 @@
                 <th id="home-col">UAE Average</th>
                 <th>Mumbai Partner Clinic</th>
                 <th>Estimated Stay</th>
-                <th>Savings</th>
+                <th>Typical Savings</th>
               </tr>
             </thead>
             <tbody>
@@ -757,88 +974,111 @@
             </tbody>
           </table>
         </div>
-
         <div class="pricing-note">
-          <span>*Indicative market estimates. Exact itemized treatment cost is confirmed by the specialist after reviewing your OPG X-ray or teeth photos.</span>
+          *Indicative market estimates for planning purposes. Final itemized pricing is confirmed directly by the specialist after reviewing your OPG X-ray or teeth photos.
         </div>
       </div>
     </div>
   </section>
 
   <!-- Clinical Standards -->
-  <section class="pad" id="standards" style="padding-top: 10px;">
+  <section class="pad" id="standards" style="padding-top: 12px;">
     <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Why Patients Trust SmileBridge</div>
-        <h2>Strict Partner Clinic Standards — Zero Compromise</h2>
-        <p>We only coordinate with established Mumbai practices that meet international sterilization, technology, and turnaround benchmarks.</p>
+      <div class="section-head reveal">
+        <div class="eyebrow">Vetted Quality Standards</div>
+        <h2>Why Overseas Patients Choose Our Mumbai Partner Desk</h2>
+        <p>Every partner practice is screened for clinical hygiene, in-house laboratory speed, and transparent pricing.</p>
       </div>
 
       <div class="features-grid">
-        <div class="feat-card">
+        <div class="feat-card reveal">
           <div class="feat-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6M12 9v6"/></svg>
           </div>
-          <h3>In-House Digital CAD/CAM Labs</h3>
-          <p>Unlike clinics that outsource crowns and veneers to third-party labs, our South Mumbai partner setup manufactures restorations onsite—cutting your trip down to 5–7 days with instant shade adjustments.</p>
+          <h3>In-House Digital CAD/CAM Laboratory</h3>
+          <p>Most clinics ship impressions to outside labs, adding days of waiting. Our South Mumbai partner clinic mills Zirconia crowns and veneers onsite—allowing rapid adjustments and 5–7 day completion.</p>
         </div>
 
-        <div class="feat-card">
+        <div class="feat-card reveal">
           <div class="feat-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <h3>International Sterilization &amp; Materials</h3>
-          <p>Partner clinics follow strict Class-B autoclave sterilization protocols and use globally recognized Swiss, German, and Korean dental implant systems with verifiable material warranties.</p>
+          <h3>International Sterilization &amp; Implant Systems</h3>
+          <p>Strict Class-B autoclave sterilization protocols paired with globally recognized Swiss, German, and Korean dental implant systems that your home dentist anywhere in the world can service.</p>
         </div>
 
-        <div class="feat-card">
+        <div class="feat-card reveal">
           <div class="feat-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14v-4z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
           </div>
-          <h3>Pre-Travel Specialist Video Consultation</h3>
-          <p>Never fly blind. Before purchasing your ticket, review your written treatment plan and speak directly with your treating doctor on a 10-minute Google Meet session.</p>
+          <h3>Verify Everything Before Buying a Ticket</h3>
+          <p>Receive the partner clinic's official Google Maps listing, interior facility photos, itemized written estimate, and an optional 10-minute Google Meet consultation with your specialist upfront.</p>
         </div>
 
-        <div class="feat-card">
+        <div class="feat-card reveal">
           <div class="feat-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           </div>
-          <h3>100% Free Coordination &amp; Direct Billing</h3>
-          <p>SmileBridge never charges patients a consultation or booking fee. You pay your treatment bill directly to the Mumbai dental clinic—transparent receipts, zero surprises.</p>
+          <h3>Zero Patient Fees &amp; Direct Clinic Payment</h3>
+          <p>SmileBridge never asks for deposits or patient fees. You settle your treatment bill directly at the clinic counter in Mumbai via card, bank transfer, or INR/forex with official receipts.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
-  <section class="pad" id="process" style="background: #fff; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200);">
+  <!-- 5-Day Mumbai Trip Itinerary -->
+  <section class="pad itinerary-section" id="itinerary">
     <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Simple 4-Step Journey</div>
-        <h2>From Online Quote to New Smile in Under a Week</h2>
-        <p>Everything is organized online via email or WhatsApp before you board your flight.</p>
+      <div class="section-head reveal">
+        <div class="eyebrow">Sample 5–7 Day Schedule</div>
+        <h2>How Your Mumbai Dental Trip Unfolds</h2>
+        <p>Pre-booked chair slots and onsite lab milling keep your itinerary predictable and stress-free.</p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-num">STEP 01</span>
-          <h3>Submit Inquiry</h3>
-          <p>Fill out the 60-second form below. We'll follow up on WhatsApp or email to collect 3 teeth photos or your OPG X-ray.</p>
+      <div class="timeline-grid">
+        <div class="day-card reveal">
+          <span class="day-tag">PRE-FLIGHT</span>
+          <h3>Online Plan &amp; Video Meet</h3>
+          <p>Share 3 teeth photos or an OPG X-ray. Get your written estimate in 24 hrs and confirm dates with the doctor on Google Meet.</p>
         </div>
-        <div class="step-card">
-          <span class="step-num">STEP 02</span>
-          <h3>24-Hr Doctor Plan</h3>
-          <p>Our Mumbai specialist reviews your case and sends a clear treatment breakdown, timeline, and exact cost estimate.</p>
+        <div class="day-card reveal">
+          <span class="day-tag">DAY 1 • MUMBAI</span>
+          <h3>3D Scan &amp; Smile Design</h3>
+          <p>In-clinic CBCT/digital intraoral scan, shade selection, and minimally invasive preparation with comfortable temporary veneers.</p>
         </div>
-        <div class="step-card">
-          <span class="step-num">STEP 03</span>
-          <h3>Optional Video Meet</h3>
-          <p>Verify clinic credentials, ask the specialist clinical questions on video call, and lock your preferred dates.</p>
+        <div class="day-card reveal">
+          <span class="day-tag">DAYS 2–4</span>
+          <h3>In-House Lab Fabrication</h3>
+          <p>Your restorations are digitally milled onsite. Enjoy South Mumbai cafes, Marine Drive, or relax at your hotel while the lab works.</p>
         </div>
-        <div class="step-card">
-          <span class="step-num">STEP 04</span>
-          <h3>Fly &amp; Complete</h3>
-          <p>Arrive in Mumbai for pre-booked chair &amp; in-house lab slots. Walk out with your final smile before your return flight.</p>
+        <div class="day-card reveal">
+          <span class="day-tag">DAYS 5–6</span>
+          <h3>Trial, Bonding &amp; Fly Home</h3>
+          <p>Bite check, instant onsite shade fine-tuning if needed, permanent bonding, warranty paperwork, and flight home with your new smile.</p>
+        </div>
+      </div>
+
+      <div class="travel-grid reveal">
+        <div class="travel-pill">
+          <span style="font-size:1.3rem;">✈️</span>
+          <div>
+            <strong>3-Hour Direct Flights</strong>
+            <span>Multiple daily non-stop flights from Dubai, Abu Dhabi, Sharjah &amp; Muscat to Mumbai (BOM).</span>
+          </div>
+        </div>
+        <div class="travel-pill">
+          <span style="font-size:1.3rem;">🛂</span>
+          <div>
+            <strong>Simple Online e-Visa</strong>
+            <span>UK, EU, US, UAE &amp; Oman citizens can apply online for an Indian e-Tourist or e-Medical visa in minutes.</span>
+          </div>
+        </div>
+        <div class="travel-pill">
+          <span style="font-size:1.3rem;">📍</span>
+          <div>
+            <strong>Prime South Mumbai Location</strong>
+            <span>Partner clinic located in an upscale, safe South Mumbai neighborhood surrounded by 4 &amp; 5-star hotels.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -847,18 +1087,25 @@
   <!-- Quote Request Section -->
   <section class="quote-section" id="quote-form">
     <div class="container quote-grid">
-      <div class="quote-info">
+      <div class="quote-info reveal">
         <div class="eyebrow" style="color: #5eead4;">Free Clinical Pre-Assessment</div>
         <h2>Request Your Written Treatment Plan &amp; Quote</h2>
-        <p>Tell us what treatment you are exploring. Our desk will review your requirements with our Mumbai specialist team and get back to you within 24 hours.</p>
+        <p>Share your basic details below. Our international coordination desk will follow up via text within 24 hours—zero pressure, zero upfront fees.</p>
         <ul class="promise-list">
-          <li><span class="hc-check">1</span><span><strong>No Unsolicited Calls:</strong> We communicate strictly via your preferred WhatsApp or Email channel.</span></li>
-          <li><span class="hc-check">2</span><span><strong>Verified Clinic Details:</strong> Receive the clinic's official Google Maps listing, doctor profile, and facility photos upfront.</span></li>
-          <li><span class="hc-check">3</span><span><strong>Zero Obligation:</strong> Comparing prices is 100% free with no deposit required to get a quote.</span></li>
+          <li><span class="hc-check">1</span><span><strong>Strictly Text-First:</strong> We message you only on your chosen WhatsApp or Email—no unsolicited sales calls.</span></li>
+          <li><span class="hc-check">2</span><span><strong>Full Clinic Transparency:</strong> Receive the clinic's official Google Maps link &amp; doctor credentials right away.</span></li>
+          <li><span class="hc-check">3</span><span><strong>Zero Obligation:</strong> Free price comparison with no deposit needed to review your options.</span></li>
         </ul>
+
+        <div class="next-box">
+          <strong>What happens after you click submit?</strong>
+          1. You'll receive a short message from our desk on WhatsApp/Email.<br />
+          2. Send 3 simple phone photos of your teeth (or an OPG X-ray).<br />
+          3. Within 24 hrs, receive the doctor's itemized plan + optional Google Meet link.
+        </div>
       </div>
 
-      <div class="form-card">
+      <div class="form-card reveal">
         <form id="leadForm" class="form-grid">
           <input type="hidden" name="access_key" value="a24f1d75-413e-4372-860e-d226fcac773d" />
           <input type="hidden" name="subject" value="New International Patient Quote Request — SmileBridge India" />
@@ -891,8 +1138,8 @@
             <div>
               <label for="reply_pref">Preferred Reply Method</label>
               <select id="reply_pref" name="reply_preference">
-                <option value="WhatsApp Message">WhatsApp Message (Text Only)</option>
-                <option value="Email">Email</option>
+                <option value="WhatsApp (Text Only)">WhatsApp (Text Only)</option>
+                <option value="Email Only">Email Only</option>
               </select>
             </div>
           </div>
@@ -902,11 +1149,11 @@
               <label for="treatment">Treatment Needed *</label>
               <select id="treatment" name="treatment" required>
                 <option value="">Select treatment</option>
-                <option value="Single / Multiple Dental Implants">Single / Multiple Dental Implants</option>
-                <option value="Full Mouth Implants (All-on-4 / All-on-6)">Full Mouth Implants (All-on-4 / All-on-6)</option>
-                <option value="Zirconia / E.max Veneers (Smile Makeover)">Zirconia / E.max Smile Makeover</option>
+                <option value="Single / Multiple Dental Implants">Single / Multiple Implants</option>
+                <option value="Full Mouth Implants (All-on-4 / All-on-6)">Full Mouth (All-on-4 / All-on-6)</option>
+                <option value="Zirconia / E.max Smile Makeover">Zirconia / E.max Veneers</option>
                 <option value="Dental Crowns / Bridges">Dental Crowns / Bridges</option>
-                <option value="Full Mouth Rehabilitation / Multiple Procedures">Multiple Procedures / Not Sure Yet</option>
+                <option value="Multiple Procedures / Not Sure Yet">Multiple / Not Sure Yet</option>
               </select>
             </div>
             <div>
@@ -915,7 +1162,7 @@
                 <option value="Within 1 month">Within 1 month</option>
                 <option value="1–3 months">1–3 months</option>
                 <option value="3–6 months">3–6 months</option>
-                <option value="Just comparing prices">Just comparing prices right now</option>
+                <option value="Just comparing prices">Just comparing prices</option>
               </select>
             </div>
           </div>
@@ -930,7 +1177,7 @@
           </button>
 
           <div id="form-status"></div>
-          <p class="privacy-note">🔒 Your details stay confidential and are shared only with our vetted Mumbai partner clinic for quote preparation.</p>
+          <p class="privacy-note">🔒 Private &amp; confidential. Shared strictly with our vetted Mumbai partner clinic for quote preparation.</p>
         </form>
       </div>
     </div>
@@ -939,7 +1186,7 @@
   <!-- FAQ Section -->
   <section class="pad" id="faq">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Common Questions</div>
         <h2>Everything You Should Know Before Flying</h2>
       </div>
@@ -951,7 +1198,7 @@
             <span class="faq-plus">+</span>
           </button>
           <div class="faq-a">
-            The lower price reflects India's lower clinic real-estate, staffing, and laboratory overhead—not lower clinical quality. Our partner clinics use the exact same international implant brands (Swiss/German/Korean) and digital CAD/CAM zirconia blocks used in Dubai and London.
+            The lower price reflects India's lower clinic real-estate, staffing, and laboratory overhead—not lower clinical quality. Our partner clinics use the exact same international implant systems (Swiss/German/Korean) and digital CAD/CAM zirconia blocks used in Dubai and London.
           </div>
         </div>
 
@@ -971,17 +1218,27 @@
             <span class="faq-plus">+</span>
           </button>
           <div class="faq-a">
-            Because our South Mumbai partner clinic operates an in-house digital lab, full Zirconia veneer makeovers and crowns typically finish in 5–7 days. Single or full-arch implants take 5–10 days for stage one, with final prosthetics placed either immediately or after bone healing depending on your bone density.
+            Because our South Mumbai partner clinic operates an in-house digital lab, full Zirconia veneer makeovers and crowns typically finish in 5–7 days. Conventional dental implants typically require 5–7 days for placement, with final crowns fitted either immediately or after 3–4 months of healing depending on bone density.
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">
-            Will I know the clinic name and doctor before I fly?
+            Will I know the exact clinic name, location, and doctor before I fly?
             <span class="faq-plus">+</span>
           </button>
           <div class="faq-a">
-            Yes, completely. As soon as you share your case photos or OPG X-ray, we share the partner clinic's official Google Maps link, doctor credentials, and arrange an optional 10-minute Google Meet consultation before you commit to travel.
+            Yes, completely. As soon as you submit an inquiry, we share our partner clinic's official Google Maps listing, facility photos, doctor credentials, and arrange an optional 10-minute Google Meet consultation before you commit to travel.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What if I need minor adjustments after returning home?
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            Our partner clinic completes thorough bite checks before you fly back and provides written material documentation (implant brand/size &amp; shade codes) plus remote WhatsApp follow-up support with your specialist.
           </div>
         </div>
       </div>
@@ -995,56 +1252,153 @@
         <div class="foot-brand">SmileBridge India</div>
         <p style="margin-top: 4px;">International Patient Coordination Desk • Mumbai, India</p>
       </div>
-      <div>
-        © 2026 SmileBridge India. All rights reserved. Information provided is for pre-travel coordination and does not replace an in-person clinical exam.
+      <div class="foot-legal">
+        © 2026 SmileBridge India. All rights reserved. SmileBridge is an independent patient coordination desk connecting overseas patients with licensed Mumbai dental practices. Online estimates are indicative and do not replace an in-person clinical examination.
       </div>
     </div>
   </footer>
 
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-bar">
+    <a href="#quote-form" class="btn-primary" style="width:100%;padding:13px 18px;font-size:0.94rem;">Get Free 24-Hr Doctor Quote →</a>
+  </div>
+
   <script>
-    // Currency Switcher
-    const rates = {
+    // State for Calculator + Table
+    let currentCurr = 'AED';
+    let currentProc = 'veneers';
+
+    const currConfig = {
       AED: {
-        col: "UAE Average",
-        p1: ["AED 6,500 – 9,500", "AED 1,500 – 2,300"],
-        p2: ["AED 28,000 – 45,000", "AED 7,000 – 11,500"],
-        p3: ["AED 45,000 – 80,000", "AED 13,500 – 22,000"],
-        p4: ["AED 2,200 – 3,800", "AED 480 – 750"]
+        symbol: 'AED ',
+        homeLabel: 'Est. UAE Clinic Cost',
+        col: 'UAE Average',
+        travel: 3200,
+        perUnit: {
+          veneers: { home: 2000, mum: 550 },
+          implants: { home: 7800, mum: 1900 },
+          crowns: { home: 2800, mum: 600 }
+        },
+        table: {
+          p1: ["AED 6,500 – 9,500", "AED 1,500 – 2,300"],
+          p2: ["AED 28,000 – 45,000", "AED 7,000 – 11,500"],
+          p3: ["AED 45,000 – 80,000", "AED 13,500 – 22,000"],
+          p4: ["AED 2,200 – 3,800", "AED 480 – 750"]
+        }
       },
       GBP: {
-        col: "UK Private Avg.",
-        p1: ["£2,200 – £3,200", "£350 – £550"],
-        p2: ["£9,500 – £16,000", "£1,600 – £2,600"],
-        p3: ["£14,000 – £24,000", "£3,000 – £4,900"],
-        p4: ["£750 – £1,200", "£110 – £175"]
+        symbol: '£',
+        homeLabel: 'Est. UK Private Cost',
+        col: 'UK Private Avg.',
+        travel: 950,
+        perUnit: {
+          veneers: { home: 750, mum: 130 },
+          implants: { home: 2600, mum: 440 },
+          crowns: { home: 900, mum: 140 }
+        },
+        table: {
+          p1: ["£2,200 – £3,200", "£350 – £550"],
+          p2: ["£9,500 – £16,000", "£1,600 – £2,600"],
+          p3: ["£14,000 – £24,000", "£3,000 – £4,900"],
+          p4: ["£750 – £1,200", "£110 – £175"]
+        }
       },
       USD: {
-        col: "US / Intl. Avg.",
-        p1: ["$2,500 – $4,000", "$420 – $650"],
-        p2: ["$12,000 – $20,000", "$1,900 – $3,100"],
-        p3: ["$18,000 – $30,000", "$3,700 – $6,000"],
-        p4: ["$1,000 – $1,600", "$130 – $210"]
+        symbol: '$',
+        homeLabel: 'Est. US / Intl. Cost',
+        col: 'US / Intl. Avg.',
+        travel: 1450,
+        perUnit: {
+          veneers: { home: 1000, mum: 165 },
+          implants: { home: 3200, mum: 540 },
+          crowns: { home: 1200, mum: 175 }
+        },
+        table: {
+          p1: ["$2,500 – $4,000", "$420 – $650"],
+          p2: ["$12,000 – $20,000", "$1,900 – $3,100"],
+          p3: ["$18,000 – $30,000", "$3,700 – $6,000"],
+          p4: ["$1,000 – $1,600", "$130 – $210"]
+        }
       }
     };
 
+    const procMeta = {
+      veneers: { title: '3. Number of Veneers', min: 4, max: 20, def: 16, unit: 'Veneers' },
+      implants: { title: '3. Number of Implants', min: 1, max: 8, def: 3, unit: 'Implants' },
+      crowns: { title: '3. Number of Crowns', min: 2, max: 16, def: 6, unit: 'Crowns' }
+    };
+
+    function fmt(num, sym) {
+      return sym + Math.round(num).toLocaleString('en-US');
+    }
+
     function setCurrency(curr, btn) {
-      document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+      currentCurr = curr;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const d = rates[curr];
+
+      const d = currConfig[curr];
       document.getElementById('home-col').textContent = d.col;
       ['p1', 'p2', 'p3', 'p4'].forEach(k => {
-        document.getElementById(k + '-home').textContent = d[k][0];
-        document.getElementById(k + '-mum').textContent = d[k][1];
+        document.getElementById(k + '-home').textContent = d.table[k][0];
+        document.getElementById(k + '-mum').textContent = d.table[k][1];
       });
+      updateCalc();
     }
+
+    function setProc(proc, btn) {
+      currentProc = proc;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const meta = procMeta[proc];
+      const slider = document.getElementById('qtySlider');
+      slider.min = meta.min;
+      slider.max = meta.max;
+      slider.value = meta.def;
+      document.getElementById('qty-title').textContent = meta.title;
+      document.getElementById('min-lbl').textContent = meta.min;
+      document.getElementById('max-lbl').textContent = meta.max;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const qty = parseInt(document.getElementById('qtySlider').value, 10);
+      const c = currConfig[currentCurr];
+      const u = c.perUnit[currentProc];
+      const meta = procMeta[currentProc];
+
+      const homeCost = qty * u.home;
+      const mumCost = qty * u.mum;
+      const netSave = Math.max(0, homeCost - mumCost - c.travel);
+
+      document.getElementById('qty-display').textContent = qty + ' ' + meta.unit;
+      document.getElementById('home-lbl').textContent = c.homeLabel;
+      document.getElementById('res-home').textContent = fmt(homeCost, c.symbol);
+      document.getElementById('res-mum').textContent = fmt(mumCost, c.symbol);
+      document.getElementById('res-travel').textContent = fmt(c.travel, c.symbol);
+      document.getElementById('res-net').textContent = fmt(netSave, c.symbol);
+    }
+
+    // Initialize calculator
+    updateCalc();
 
     // FAQ Accordion
     function toggleFaq(btn) {
-      const item = btn.parentElement;
-      item.classList.toggle('open');
+      btn.parentElement.classList.toggle('open');
     }
 
-    // AJAX Form Submission (No Ugly Redirect)
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // AJAX Form Submission
     const form = document.getElementById('leadForm');
     const statusBox = document.getElementById('form-status');
     const submitBtn = document.getElementById('submitBtn');
@@ -1066,7 +1420,7 @@
 
         if (data.success) {
           statusBox.className = "success";
-          statusBox.textContent = "✅ Request received! Our coordination desk will message you via your preferred channel within 24 hours to share clinic details & collect your teeth photos/X-ray.";
+          statusBox.textContent = "✅ Request received! Our coordination desk will message you via your preferred channel within 24 hours with clinic details & next steps.";
           form.reset();
         } else {
           throw new Error(data.message || "Submission failed");
